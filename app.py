@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import os
 import random
 import sqlite3
 import string
@@ -18,7 +19,11 @@ from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-DB_PATH = BASE_DIR / "flight_bookings.db"
+DB_PATH = (
+    Path("/tmp/flight_bookings.db")
+    if os.environ.get("VERCEL")
+    else BASE_DIR / "flight_bookings.db"
+)
 
 
 def get_db() -> sqlite3.Connection:
